@@ -1,0 +1,43 @@
+access_resource,unit,credits_per_unit,captured_at,source
+ACCESS Credits,ACCESS Credits,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+CloudBank Classroom,Number of Students,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+CloudBank Research,Dollars,40.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Indiana Jetstream2 CPU,SUs,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Indiana Jetstream2 GPU,SUs,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Indiana Jetstream2 Large Memory,SUs,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Indiana Jetstream2 Storage,GB,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Kentucky Research Informatics Cloud (KyRIC) Large Memory Nodes,Core-hours,0.99943851768669286917,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+NCSA DeltaAI,GPU Hours,133.342,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+NCSA Delta CPU,Core-hours,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+NCSA Delta GPU,GPU Hours,66.671,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+NCSA Granite Tape Archive System (NCSA Granite),TB,1000.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+NSF NCAR Derecho,Core-hours,1.333,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+NSF NCAR Derecho-GPU,GPU Hours,66.6708216357851394,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Open Storage Network (OSN),TB,3000.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+OSG Open Science Pool,SUs,0.393,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Prototype National Research Platform (PNRP),GPU Hours,60.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+PSC Brain Image Library (BIL),GB,0.125,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+PSC Bridges-2 Extreme Memory (PSC Bridges-2 EM),Core-hours,8.929,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+PSC Bridges-2 GPU (PSC Bridges-2 GPU),GPU Hours,53.846,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+PSC Bridges-2 Regular Memory (PSC Bridges-2 RM),Core-hours,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+PSC Bridges-2 Storage (PSC Ocean),GB,10.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+PSC Neocortex CS-3,CS-3 Hours,2200.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Purdue Anvil AI,GPU Hours,133.342,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Purdue Anvil CPU,SUs,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Purdue Anvil GPU,GPU Hours,67.308,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+SBSC Kitsune,Core-hours,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+SDSC Cosmos Innovative Cluster featuring AMD MI300A APUs,Core-hours,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+SDSC Expanse CPU,Core-hours,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+SDSC Expanse GPU,GPU Hours,53.846,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+SDSC Expanse Projects Storage,GB,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+SDSC Voyager (Habana Training and Inference Processor based AI System),Gaudi-hours,59.4,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+"TACC Dell/Intel Knights Landing, Skylake System (Stampede2)",Node Hours,17.932,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+"TACC Dell/Intel Sapphire Rapids, Ice Lake, Skylake (Stampede3)",Node Hours,63.884,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+TACC Long-term tape Archival Storage (Ranch),GB,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+TAMU ACES,SUs,0.125,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+TAMU Launch,SUs,0.125,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Texas Tech REPACSS CPU,Core-hours,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+Texas Tech REPACSS GPU,GPU Hours,100.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+UD DARWIN Compute Nodes (DARWIN),SUs,0.555,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+UD DARWIN GPU Nodes (DARWIN GPU),SUs,38.68,2026-12-14,https://allocations.access-ci.org/exchange_calculator
+UD DARWIN Storage (DARWIN Storage),GB,1.0,2026-12-14,https://allocations.access-ci.org/exchange_calculator

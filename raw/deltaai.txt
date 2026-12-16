@@ -1,0 +1,107 @@
+### read_at
+2026-12-16T02:55:52Z
+### config
+AccountingStorageEnforce = associations,limits,qos,safe
+AccountingStorageTRES   = cpu,mem,energy,node,billing,fs/disk,vmem,pages,gres/gpu,gres/gpumem,gres/gpuutil
+ClusterName             = delta-gh
+DefMemPerNode           = UNLIMITED
+JobDefaults             = (null)
+JobSubmitPlugins        = lua
+Licenses                = (null)
+MaxMemPerNode           = UNLIMITED
+PriorityFlags           = MAX_TRES
+PriorityWeightTRES      = (null)
+SelectTypeParameters    = CR_CORE_MEMORY
+SLURM_VERSION           = 25.11.8
+### partitions
+PartitionName=full AllowGroups=ALL AllowAccounts=bbka-dtai-gh AllowQos=ALL AllocNodes=ALL Default=NO QoS=N/A DefaultTime=00:30:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO MaxNodes=UNLIMITED MaxTime=1-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED Nodes=gh[001-152] PriorityJobFactor=100 PriorityTier=100 RootOnly=NO ReqResv=NO OverSubscribe=NO OverTimeLimit=NONE PreemptMode=OFF State=UP TotalCPUs=43776 TotalNodes=152 SelectTypeParameters=NONE JobDefaults=DefMemPerGPU=113000 DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED TRES=cpu=43776,mem=72105G,node=152,gres/gpu=608 TRESBillingWeights=CPU=0.00000001,Mem=0.0000001G,GRES/gpu=0.00000001
+PartitionName=test AllowGroups=ALL AllowAccounts=bbka-dtai-gh AllowQos=ALL AllocNodes=ALL Default=NO QoS=qos_test DefaultTime=00:30:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO MaxNodes=UNLIMITED MaxTime=02:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED Nodes=gh[001-002] PriorityJobFactor=100 PriorityTier=100 RootOnly=NO ReqResv=NO OverSubscribe=NO OverTimeLimit=NONE PreemptMode=OFF State=UP TotalCPUs=576 TotalNodes=2 SelectTypeParameters=NONE JobDefaults=DefMemPerGPU=113000 DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED TRES=cpu=576,mem=971520M,node=2,gres/gpu=8 TRESBillingWeights=CPU=0.00000001,Mem=0.0000001G,GRES/gpu=0.00000001
+PartitionName=ghx4 AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL AllocNodes=ALL Default=YES QoS=qos_ghx4 DefaultTime=00:30:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO MaxNodes=UNLIMITED MaxTime=2-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED Nodes=gh[001-150] PriorityJobFactor=100 PriorityTier=100 RootOnly=NO ReqResv=NO OverSubscribe=NO OverTimeLimit=NONE PreemptMode=OFF State=UP TotalCPUs=43200 TotalNodes=150 SelectTypeParameters=NONE JobDefaults=DefMemPerGPU=113000 DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED TRES=cpu=43200,mem=72864000M,node=150,billing=644814,gres/gpu=600 TRESBillingWeights=CPU=13.888888,Mem=9.06195G,GRES/gpu=1000
+PartitionName=ghx4-interactive AllowGroups=ALL AllowAccounts=ALL AllowQos=ALL AllocNodes=ALL Default=NO QoS=qos_ghx4int DefaultTime=00:30:00 DisableRootJobs=YES ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO MaxNodes=2 MaxTime=02:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED Nodes=gh[001-152] PriorityJobFactor=10000 PriorityTier=100 RootOnly=NO ReqResv=NO OverSubscribe=NO OverTimeLimit=NONE PreemptMode=OFF State=UP TotalCPUs=43776 TotalNodes=152 SelectTypeParameters=NONE JobDefaults=DefMemPerGPU=113000 DefMemPerNode=UNLIMITED MaxMemPerNode=UNLIMITED TRES=cpu=43776,mem=72105G,node=152,billing=1306823,gres/gpu=608 TRESBillingWeights=CPU=27.777776,Mem=18.12389G,GRES/gpu=2000
+### nodes
+full|gpu:nvidia_gh200_120gb:4(S:0-3)|288|485760|152|work,projects,taiga,perf,nvperf,xpmem|gh[001-152]
+test|gpu:nvidia_gh200_120gb:4(S:0-3)|288|485760|2|work,projects,taiga,perf,nvperf,xpmem|gh[001-002]
+ghx4*|gpu:nvidia_gh200_120gb:4(S:0-3)|288|485760|150|work,projects,taiga,perf,nvperf,xpmem|gh[001-150]
+ghx4-interactive|gpu:nvidia_gh200_120gb:4(S:0-3)|288|485760|152|work,projects,taiga,perf,nvperf,xpmem|gh[001-152]
+### node_types
+gpu:nvidia_gh200_120gb:4(S:0-3)|288|485760|4|72|gh[001-152]
+### licenses
+No licenses configured in Slurm.
+### qos
+qos_ghx4|1.000000||||
+qos_ghx4int|1.000000||||
+qos_test|1.000000||||
+### account_qos
+### jobs
+
+      1 ghx4-interactive|billing=2000,cpu=1,gres/gpu=1,mem=113000M,node=1|billing=2000,cpu=1,gres/gpu=1,mem=113000M,node=1|COMPLETED|2026-12-15T18:11:19
+      1 ghx4-interactive|billing=2000,cpu=1,gres/gpu=1,mem=113000M,node=1|billing=2000,cpu=1,gres/gpu=1,mem=113000M,node=1|COMPLETED|2026-12-15T18:12:16
+      1 ghx4-interactive|billing=2000,cpu=1,gres/gpu=1,mem=113560M,node=1|billing=2000,cpu=1,gres/gpu=1,mem=113560M,node=1|COMPLETED|2026-07-22T23:58:42
+      1 ghx4-interactive|billing=2000,cpu=1,gres/gpu=1,mem=113560M,node=1|billing=2000,cpu=1,gres/gpu=1,mem=113560M,node=1|COMPLETED|2026-09-14T01:16:54
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=16G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=16G,node=1|CANCELLED|2026-07-27T09:23:05
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=16G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=16G,node=1|TIMEOUT|2026-07-26T10:07:35
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|CANCELLED|2026-07-23T02:10:35
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-07-23T02:11:15
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-07-23T10:00:58
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-07-23T11:48:11
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-07-24T12:31:15
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-07-26T05:11:40
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|FAILED|2026-07-23T00:22:27
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|FAILED|2026-07-23T00:38:57
+      1 ghx4-interactive|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=2000,cpu=8,gres/gpu=1,mem=32G,node=1|FAILED|2026-07-23T01:57:45
+      1 ghx4|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-14T16:05:10
+      1 ghx4|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-14T16:56:38
+      1 ghx4|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-14T19:33:15
+      1 ghx4|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-15T00:16:58
+      1 ghx4|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-15T01:52:18
+      1 ghx4|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=16,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-15T19:53:38
+      1 ghx4|billing=1000,cpu=16,gres/gpu=1,mem=64G,node=1|billing=1000,cpu=16,gres/gpu=1,mem=64G,node=1|COMPLETED|2026-12-10T23:32:37
+      1 ghx4|billing=1000,cpu=16,gres/gpu=1,mem=64G,node=1|billing=1000,cpu=16,gres/gpu=1,mem=64G,node=1|COMPLETED|2026-12-11T04:39:14
+      1 ghx4|billing=1000,cpu=16,gres/gpu=1,mem=64G,node=1|billing=1000,cpu=16,gres/gpu=1,mem=64G,node=1|COMPLETED|2026-12-11T07:29:15
+      1 ghx4|billing=1000,cpu=32,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=32,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-14T16:05:10
+      1 ghx4|billing=1000,cpu=4,gres/gpu=1,mem=16G,node=1|billing=1000,cpu=4,gres/gpu=1,mem=16G,node=1|COMPLETED|2026-12-11T07:45:37
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-14T16:33:52
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-14T17:05:03
+      2 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=100G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=100G,node=1|COMPLETED|2026-12-14T19:38:45
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|COMPLETED|2026-07-23T00:14:29
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|COMPLETED|2026-07-23T01:52:28
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|COMPLETED|2026-07-23T09:53:47
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|COMPLETED|2026-07-23T11:41:31
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|COMPLETED|2026-07-24T12:24:52
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|COMPLETED|2026-07-26T05:04:44
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|FAILED|2026-07-23T01:17:23
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=24G,node=1|FAILED|2026-07-23T01:39:00
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-12-08T23:11:19
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-12-08T23:14:00
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-12-09T09:27:13
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-12-11T07:28:23
+      1 ghx4|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|billing=1000,cpu=8,gres/gpu=1,mem=32G,node=1|COMPLETED|2026-12-13T18:26:14
+      1 ghx4|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|COMPLETED|2026-12-09T09:28:07
+      1 ghx4|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|COMPLETED|2026-12-11T00:19:26
+      1 ghx4|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|COMPLETED|2026-12-11T16:34:56
+      1 ghx4|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|FAILED|2026-12-08T23:12:08
+      1 ghx4|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|TIMEOUT|2026-12-09T09:35:36
+      1 ghx4|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|TIMEOUT|2026-12-09T09:36:35
+      1 ghx4|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|TIMEOUT|2026-12-09T09:38:34
+      1 ghx4|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=16,gres/gpu=1,mem=128G,node=1|TIMEOUT|2026-12-09T09:39:34
+      1 ghx4|billing=1159,cpu=32,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=32,gres/gpu=1,mem=128G,node=1|COMPLETED|2026-12-08T23:11:19
+      1 ghx4|billing=1159,cpu=32,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=32,gres/gpu=1,mem=128G,node=1|COMPLETED|2026-12-09T09:27:13
+      1 ghx4|billing=1159,cpu=8,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=8,gres/gpu=1,mem=128G,node=1|COMPLETED|2026-12-09T09:34:40
+      1 ghx4|billing=1159,cpu=8,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=8,gres/gpu=1,mem=128G,node=1|COMPLETED|2026-12-09T09:35:36
+      1 ghx4|billing=1159,cpu=8,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=8,gres/gpu=1,mem=128G,node=1|COMPLETED|2026-12-09T09:37:34
+      1 ghx4|billing=1159,cpu=8,gres/gpu=1,mem=128G,node=1|billing=1159,cpu=8,gres/gpu=1,mem=128G,node=1|COMPLETED|2026-12-11T00:16:26
+      1 ghx4|billing=2000,cpu=16,gres/gpu=2,mem=100G,node=1|billing=2000,cpu=16,gres/gpu=2,mem=100G,node=1|COMPLETED|2026-12-14T17:05:03
+      1 ghx4|billing=2000,cpu=16,gres/gpu=2,mem=100G,node=1|billing=2000,cpu=16,gres/gpu=2,mem=100G,node=1|COMPLETED|2026-12-14T17:20:11
+      1 ghx4|billing=2000,cpu=16,gres/gpu=2,mem=100G,node=1|billing=2000,cpu=16,gres/gpu=2,mem=100G,node=1|COMPLETED|2026-12-14T19:38:45
+      1 ghx4|billing=2000,cpu=16,gres/gpu=2,mem=100G,node=1|billing=2000,cpu=16,gres/gpu=2,mem=100G,node=1|COMPLETED|2026-12-14T22:41:29
+      1 ghx4|billing=2000,cpu=16,gres/gpu=2,mem=128G,node=1|billing=2000,cpu=16,gres/gpu=2,mem=128G,node=1|COMPLETED|2026-12-09T09:37:34
+      1 ghx4|billing=2000,cpu=16,gres/gpu=2,mem=128G,node=1|billing=2000,cpu=16,gres/gpu=2,mem=128G,node=1|COMPLETED|2026-12-11T00:47:25
+      1 ghx4|billing=2000,cpu=16,gres/gpu=2,mem=128G,node=1|billing=2000,cpu=16,gres/gpu=2,mem=128G,node=1|COMPLETED|2026-12-11T00:54:25
+      1 ghx4|billing=2000,cpu=16,gres/gpu=2,mem=128G,node=1|billing=2000,cpu=16,gres/gpu=2,mem=128G,node=1|COMPLETED|2026-12-11T02:55:25
+      2 ghx4|billing=2000,cpu=32,gres/gpu=2,mem=128G,node=1|billing=2000,cpu=32,gres/gpu=2,mem=128G,node=1|TIMEOUT|2026-12-09T09:38:34
+      1 ghx4|billing=4000,cpu=32,gres/gpu=4,mem=100G,node=1|billing=4000,cpu=32,gres/gpu=4,mem=100G,node=1|COMPLETED|2026-12-15T00:01:30
+      1 ghx4|billing=4000,cpu=32,gres/gpu=4,mem=100G,node=1|billing=4000,cpu=32,gres/gpu=4,mem=100G,node=1|COMPLETED|2026-12-15T00:42:00
+      1 ghx4|billing=4000,cpu=32,gres/gpu=4,mem=100G,node=1|billing=4000,cpu=32,gres/gpu=4,mem=100G,node=1|COMPLETED|2026-12-15T00:43:22
+      1 ghx4|billing=4000,cpu=32,gres/gpu=4,mem=128G,node=1|billing=4000,cpu=32,gres/gpu=4,mem=128G,node=1|COMPLETED|2026-12-09T09:38:34
+      1 ghx4|billing=4000,cpu=32,gres/gpu=4,mem=128G,node=1|billing=4000,cpu=32,gres/gpu=4,mem=128G,node=1|COMPLETED|2026-12-11T04:12:14
+      1 ghx4|billing=4000,cpu=32,gres/gpu=4,mem=128G,node=1|billing=4000,cpu=32,gres/gpu=4,mem=128G,node=1|COMPLETED|2026-12-11T04:14:14

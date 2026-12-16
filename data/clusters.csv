@@ -1,0 +1,120 @@
+cluster,key,value
+anvil,read_at,2026-12-16T02:55:52Z
+anvil,AccountingStorageEnforce,"associations,limits,qos,safe"
+anvil,AccountingStorageTRES,"cpu,mem,energy,node,billing,fs/disk,vmem,pages,gres/gpu,gres/gpumem,gres/gpuutil"
+anvil,ClusterName,anvil
+anvil,DefMemPerNode,UNLIMITED
+anvil,JobDefaults,(null)
+anvil,JobSubmitPlugins,lua
+anvil,Licenses,win11:5
+anvil,MaxMemPerNode,UNLIMITED
+anvil,PriorityFlags,
+anvil,PriorityWeightTRES,(null)
+anvil,SelectTypeParameters,CR_CORE_MEMORY
+anvil,SLURM_VERSION,26.05.4
+anvil,license,LicenseName=win11 Total=5 Used=0 Free=5 Reserved=0 Remote=no
+anvil,qos,"part-standard|1.000000||cpu=2048,node=16|DenyOnLimit|4-00:00:00"
+anvil,qos,"part-shared|1.000000||cpu=128,node=1|DenyOnLimit|4-00:00:00"
+anvil,qos,"part-wide|1.000000||cpu=7168,node=56|DenyOnLimit|12:00:00"
+anvil,qos,"part-highmem|1.000000||cpu=128,node=1|DenyOnLimit|2-00:00:00"
+anvil,qos,"part-debug|1.000000||cpu=256,node=2|DenyOnLimit|02:00:00"
+anvil,qos,part-gpu|1.000000|||DenyOnLimit|2-00:00:00
+anvil,qos,"part-gpu-debug|1.000000||gres/gpu=2,node=1|DenyOnLimit|00:30:00"
+anvil,qos,cpu|1.000000||||
+anvil,qos,gpu|1.000000||||
+anvil,qos,"part-profiling|1.000000||cpu=256,node=2||1-00:00:00"
+anvil,qos,ai|1.000000||||
+anvil,qos,part-ai|1.000000|||DenyOnLimit|2-00:00:00
+anvil,account_qos,"ai,cpu,gpu"
+delta,read_at,2026-12-16T02:55:54Z
+delta,AccountingStorageEnforce,"associations,limits,qos,safe"
+delta,AccountingStorageTRES,"cpu,mem,energy,node,billing,fs/disk,vmem,pages,gres/gpu,gres/gpu:a100,gres/gpu:a40,gres/gpu:h200,gres/gpu:mi100,gres/gpu:mi210,gres/gpu:nvidia_a100_1g.10g,gres/gpu:nvidia_a100_1g.5g,gres/gpu:nvidia_a100_2g.10g,gres/gpu:nvidia_a100_3g.20g,gres/gpu:nvidia_a100_4g.20g,gres/gpumem,gres/gpuutil"
+delta,ClusterName,delta
+delta,DefMemPerNode,UNLIMITED
+delta,JobDefaults,(null)
+delta,JobSubmitPlugins,lua
+delta,Licenses,(null)
+delta,MaxMemPerNode,UNLIMITED
+delta,PriorityFlags,MAX_TRES
+delta,PriorityWeightTRES,(null)
+delta,SelectTypeParameters,CR_CORE_MEMORY
+delta,SLURM_VERSION,25.11.8
+delta,qos,cpuintqos|1.000000||||
+delta,qos,cpuqos|1.000000||||
+delta,qos,gpua100x4intqos|1.000000||||
+delta,qos,gpua100x4qos|1.000000||||
+delta,qos,gpua100x8intqos|1.000000||||
+delta,qos,gpua40x4intqos|1.000000||||
+delta,qos,gpua40x4qos|1.000000||||
+delta,qos,gpuh200x8intqos|1.000000||||
+delta,qos,gpumi100x8intqos|1.000000||||
+delta-gh,read_at,2026-12-16T02:55:52Z
+delta-gh,AccountingStorageEnforce,"associations,limits,qos,safe"
+delta-gh,AccountingStorageTRES,"cpu,mem,energy,node,billing,fs/disk,vmem,pages,gres/gpu,gres/gpumem,gres/gpuutil"
+delta-gh,ClusterName,delta-gh
+delta-gh,DefMemPerNode,UNLIMITED
+delta-gh,JobDefaults,(null)
+delta-gh,JobSubmitPlugins,lua
+delta-gh,Licenses,(null)
+delta-gh,MaxMemPerNode,UNLIMITED
+delta-gh,PriorityFlags,MAX_TRES
+delta-gh,PriorityWeightTRES,(null)
+delta-gh,SelectTypeParameters,CR_CORE_MEMORY
+delta-gh,SLURM_VERSION,25.11.8
+delta-gh,qos,qos_ghx4|1.000000||||
+delta-gh,qos,qos_ghx4int|1.000000||||
+delta-gh,qos,qos_test|1.000000||||
+expanse,read_at,2026-12-16T02:55:52Z
+expanse,AccountingStorageEnforce,"associations,limits,qos,safe"
+expanse,AccountingStorageTRES,"cpu,mem,energy,node,billing,fs/disk,vmem,pages,gres/gpu,gres/gpumem,gres/gpuutil"
+expanse,ClusterName,expanse
+expanse,DefMemPerCPU,1024
+expanse,JobDefaults,"DefCpuPerGPU=1,DefMemPerGPU=32000"
+expanse,JobSubmitPlugins,"lua,require_timelimit,slurm_banking"
+expanse,Licenses,"idl:15,abaqus:357,cipres:1024,nsg:1024,itasser:1024,janssen:1024,nemar:1024,hbcd:1024,cosmic:1024,gymreklab:1024,mesirovlab:1024"
+expanse,MaxMemPerNode,UNLIMITED
+expanse,PriorityFlags,"CALCULATE_RUNNING,MAX_TRES"
+expanse,PriorityWeightTRES,"CPU=1000,Mem=2000,GRES/gpu=3000"
+expanse,SelectTypeParameters,CR_CORE_MEMORY
+expanse,SLURM_VERSION,23.02.7
+expanse,license,LicenseName=abaqus Total=357 Used=0 Free=357 Reserved=101 Remote=no
+expanse,license,LicenseName=cipres Total=1024 Used=0 Free=1024 Reserved=0 Remote=no
+expanse,license,LicenseName=cosmic Total=1024 Used=0 Free=1024 Reserved=0 Remote=no
+expanse,license,LicenseName=gymreklab Total=1024 Used=0 Free=1024 Reserved=0 Remote=no
+expanse,license,LicenseName=hbcd Total=1024 Used=0 Free=1024 Reserved=0 Remote=no
+expanse,license,LicenseName=idl Total=15 Used=0 Free=15 Reserved=0 Remote=no
+expanse,license,LicenseName=itasser Total=1024 Used=0 Free=1024 Reserved=0 Remote=no
+expanse,license,LicenseName=janssen Total=1024 Used=0 Free=1024 Reserved=0 Remote=no
+expanse,license,LicenseName=mesirovlab Total=1024 Used=0 Free=1024 Reserved=0 Remote=no
+expanse,license,LicenseName=nemar Total=1024 Used=0 Free=1024 Reserved=0 Remote=no
+expanse,license,LicenseName=nsg Total=1024 Used=0 Free=1024 Reserved=0 Remote=no
+expanse,qos,"normal|1.000000||cpu=4096,node=32|DenyOnLimit|2-00:00:00"
+expanse,qos,"shared-normal|1.000000||cpu=127,node=1|DenyOnLimit|2-00:00:00"
+expanse,qos,large-shared-normal|1.000000|||DenyOnLimit|2-00:00:00
+expanse,qos,"preempt-normal|1.000000||cpu=4096,node=32|DenyOnLimit,NoReserve|7-00:00:00"
+expanse,qos,"gpu-normal|1.000000||gres/gpu=16,node=4|DenyOnLimit|2-00:00:00"
+expanse,qos,"gpu-shared-normal|1.000000||cpu=37,gres/gpu=3,mem=353000M,node=1|DenyOnLimit|2-00:00:00"
+expanse,qos,"gpu-preempt-normal|1.000000||gres/gpu=8,node=2|DenyOnLimit,NoReserve|7-00:00:00"
+expanse,qos,"debug-normal|1.000000||cpu=256,node=2|DenyOnLimit|01:00:00"
+expanse,qos,"gpu-debug-normal|1.000000||gres/gpu=8,node=2|DenyOnLimit|00:30:00"
+expanse,account_qos,"debug-normal,gpu-debug-normal,gpu-normal,gpu-preempt-normal,gpu-shared-normal,large-shared-normal,normal,preempt-normal,shared-normal"
+nexus,read_at,2026-12-16T02:55:53Z
+nexus,AccountingStorageEnforce,"associations,limits,qos,safe"
+nexus,AccountingStorageTRES,"cpu,mem,energy,node,billing,fs/disk,vmem,pages,gres/gpu,gres/gpu:b200,gres/gpu:rtx_pro,gres/gpumem,gres/gpuutil,license/rtx_hi,license/rtx_lo"
+nexus,ClusterName,nexus
+nexus,DefMemPerNode,UNLIMITED
+nexus,JobDefaults,(null)
+nexus,JobSubmitPlugins,lua
+nexus,Licenses,"rtx_lo:304,rtx_hi:256"
+nexus,MaxMemPerNode,UNLIMITED
+nexus,PriorityFlags,
+nexus,PriorityWeightTRES,"license/rtx_lo=200,license/rtx_hi=300"
+nexus,SelectTypeParameters,CR_CORE_MEMORY
+nexus,SLURM_VERSION,26.05.4
+nexus,license,LicenseName=rtx_hi Total=256 Used=0 Free=256 Reserved=0 Remote=no
+nexus,license,LicenseName=rtx_lo Total=304 Used=0 Free=304 Reserved=0 Remote=no
+nexus,qos,"normal|1.000000|||DenyOnLimit,NoDecay,UsageFactorSafe|"
+nexus,qos,gpu-rtxpro|1.000000||||
+nexus,qos,gpu-b200|1.000000||||
+nexus,qos,cpu-int|1.000000||||
+nexus,account_qos,normal

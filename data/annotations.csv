@@ -1,0 +1,48 @@
+cluster,partition,gpu_type,gpu,variant,access_resource,stated_units_per_gpu_hour,nuance
+delta-gh,ghx4,,GH200,batch,NCSA DeltaAI,,"Doc: 110 GB of 10^9 B per GH200; weight gives 110.35 GiB (118.5×10^9 B). Doc: 220 GB + 1 GPU = ""two GH200s""; live billing is fractional (--mem=220G → 1993). Billing truncated to integer. DefMemPerGPU = the free share."
+delta-gh,ghx4-interactive,,GH200,interactive,NCSA DeltaAI,,"2× ghx4 weights; not in the job-accounting doc. Past jobs at mem=113560M (110.9 GiB, just over the free share) recorded 2000 where the weights give 2009; cause not visible."
+delta,gpuA100x4,,A100,batch,NCSA Delta GPU,,Doc: 62.5 GB (10^9 B) per GPU; weight gives 62.5 GiB.
+delta,gpuA100x4-interactive,,A100,interactive,NCSA Delta GPU,,2×; not in doc.
+delta,gpuA100x4-preempt,,A100,preempt,NCSA Delta GPU,,"0.5×, preemptible; not in doc."
+delta,gpuA40x4,,A40,batch,NCSA Delta GPU,,"A40 discount is this weight (0.5 SU). Doc says it comes ""through the ACCESS SU converter"", which lists one Delta GPU rate. Doc: 4-way node-hour = 4 SU; an A40 node bills 2."
+delta,gpuA40x4-interactive,,A40,interactive,NCSA Delta GPU,,2×; not in doc.
+delta,gpuA40x4-preempt,,A40,preempt,NCSA Delta GPU,,"0.5×, preemptible; not in doc."
+delta,gpuA100x8,,A100,batch,NCSA Delta GPU,,Doc implies 1 SU per A100 and 8 SU per node-hour; live 1.5 and 12.
+delta,gpuA100x8-interactive,,A100,interactive,NCSA Delta GPU,,2×; not in doc.
+delta,gpuH200x8,,H200,batch,NCSA Delta GPU,,Doc implies 1 SU per H200 and 8 SU per node-hour; live 3 and 24. Only 12 cores per GPU free.
+delta,gpuH200x8-interactive,,H200,interactive,NCSA Delta GPU,,2×; not in doc.
+delta,gpuMI100x8,,MI100,batch,NCSA Delta GPU,,MI100 discount is this weight (0.25 SU). The node's extra MI210 bills as a GPU too. One node.
+delta,gpuMI100x8-interactive,,MI100,interactive,NCSA Delta GPU,,2×; not in doc.
+expanse,gpu-shared,v100,,batch,SDSC Expanse GPU,,"Doc: ""GPU SUs = GPUs × wallclock"", a GPU SU is ""<10 CPUs, <92G"". Live MAX_TRES bills cores past 10 and memory past 96.26 GiB (103.4×10^9 B). DefMemPerGPU 32000 MiB is allocated even when less is requested."
+expanse,gpu-shared,a100,,batch,SDSC Expanse GPU,,A100 nodes carry V100 weights: the node share of 16 cores bills 1.6 SU. Not in the user guide.
+expanse,gpu,v100,,batch,SDSC Expanse GPU,,Node-exclusive: any request bills 4 SU per node-hour.
+expanse,gpu,a100,,batch,SDSC Expanse GPU,,"Node-exclusive: node weight 14400 = 4 SU, but 64 cores × 360 = 23040 bills 6.4 SU per node-hour."
+expanse,gpu-preempt,v100,,preempt,SDSC Expanse GPU,,"0.8×, preemptible, non-refundable (doc charge factor .8)."
+expanse,gpu-debug,v100,,debug,SDSC Expanse GPU,,"Same weights as gpu-shared; 30 min, ≤2 GPUs."
+expanse,ind-gpu,,V100,restricted,,,Industry partition.
+expanse,ind-gpu-shared,,V100,restricted,,,Industry partition.
+expanse,nairr-gpu,,H100,restricted,,,NAIRR allocations; these accounts lack its QOS.
+expanse,nairr-gpu-shared,,H100,restricted,,,"NAIRR allocations; these accounts lack its QOS. 18 cores, 230 GiB free per H100."
+anvil,gpu,,A100,batch,Purdue Anvil GPU,,"Only GPUs bill; cores and memory carry no weight. Doc ties 1 SU to ""≤ approximately 120G"". job_submit lua not readable."
+anvil,gpu-debug,,A100,debug,Purdue Anvil GPU,,"Same weights as gpu; 0.5 h, ≤2 GPUs."
+anvil,ai,,H100,batch,Purdue Anvil AI,,Only GPUs bill. Separate AI allocation.
+nexus,gpu-b200,,B200,batch,GT Nexus,2.5,"Charged at the maintainers' rate (data/notes/nexus.md): 2.5 SU per GPU-hour. Exclusive=NODE: any request takes the whole node, so 8 GPUs = 20 SU per node-hour; 11.4% of B200 GPU-hours, Sep 1–Dec 13 2026 (sacct -a), were allocated but not requested."
+nexus,gpu-rtxpro,,RTX Pro,batch,GT Nexus,hi-mem=1;lo-mem=0.8333333333333334,"Charged at the maintainers' rates (data/notes/nexus.md): 1 SU per GPU-hour on 2 TB nodes, 1 SU per 1.2 GPU-hours on 1 TB nodes, each GPU with 16 cores and 256 or 128 GB. Slurm itself bills 0: its weights sit on licenses rtx_hi=30 / rtx_lo=20 that job_submit.lua never attaches (414 jobs, Sep 1–Dec 13 2026, sacct -a)."
+anvil,wholenode,,,batch,Purdue Anvil CPU,,Whole nodes: 128 cores billed per node.
+anvil,standard,,,batch,Purdue Anvil CPU,,"Not in the Anvil docs, but AllowAccounts=ALL; sbatch --test-only with our account accepted, 2026-12-14. Same nodes, weights and QOS as wholenode."
+anvil,shared,,,batch,Purdue Anvil CPU,,
+anvil,wide,,,batch,Purdue Anvil CPU,,"Whole nodes, up to 56 per job."
+anvil,highmem,,,batch,Purdue Anvil CPU,,CPU weight 4: four SUs per core-hour.
+anvil,debug,,,debug,Purdue Anvil CPU,,
+anvil,profiling,,,batch,Purdue Anvil CPU,,"Not in the Anvil docs (only its sinfo sample lists it), but AllowAccounts=ALL; sbatch --test-only with our account accepted, 2026-12-14. 4 whole nodes, ≤2 per job, CPU weight 1."
+delta,cpu,,,batch,NCSA Delta CPU,,
+delta,cpu-interactive,,,interactive,NCSA Delta CPU,,
+delta,cpu-preempt,,,preempt,NCSA Delta CPU,,
+expanse,compute,,,batch,SDSC Expanse CPU,,
+expanse,shared,,,batch,SDSC Expanse CPU,,
+expanse,large-shared,,,batch,SDSC Expanse CPU,,CPU weight 14400: four SUs per core-hour.
+expanse,debug,,,debug,SDSC Expanse CPU,,
+expanse,preempt,,,preempt,SDSC Expanse CPU,,"CPU weight 2880 = 0.8× compute. DefMemPerNode gives a job the whole node memory unless --mem is set, so memory then sets the bill."
+expanse,ind-compute,,,restricted,,,
+expanse,ind-shared,,,restricted,,,
+nexus,cpu-int,,,interactive,,,"Runs on the RTX Pro nodes, billed per core (CPU=1). The maintainers state no SU rate for it, so it has no ACCESS rate."
