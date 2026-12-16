@@ -50,15 +50,14 @@ def parse(cluster, text):
         p = kv(l)
         jd = dict(x.split("=", 1) for x in p.get("JobDefaults", "").split(",") if "=" in x)
         ex = p.get("Exclusive", "NO")
-        common = {"cluster": name, "partition": p["PartitionName"], "state": p.get("State", ""), "qos": p.get("QoS", ""),
+        common = {"cluster": name, "partition": p["PartitionName"], "qos": p.get("QoS", ""),
                   "exclusive_node": "yes" if p.get("OverSubscribe") == "EXCLUSIVE" or ex in ("YES", "NODE") else "no",
                   "oversubscribe": p.get("OverSubscribe", ""),
                   "max_nodes": "" if p.get("MaxNodes", "UNLIMITED") == "UNLIMITED" else p["MaxNodes"],
                   "def_mem_per_gpu_mib": jd.get("DefMemPerGPU", ""), "def_cpu_per_gpu": jd.get("DefCpuPerGPU", ""),
                   "def_mem_per_cpu_mib": p.get("DefMemPerCPU", ""), "def_mem_per_node_mib": p.get("DefMemPerNode", ""),
                   "max_mem_per_cpu_mib": p.get("MaxMemPerCPU", ""), "max_mem_per_node_mib": p.get("MaxMemPerNode", ""),
-                  "tres_billing_weights": p.get("TRESBillingWeights", ""),
-                  "partition_tres": p.get("TRES", ""), "max_time": p.get("MaxTime", "")}
+                  "tres_billing_weights": p.get("TRESBillingWeights", ""), "max_time": p.get("MaxTime", "")}
         groups = nodes.get(p["PartitionName"]) or {("", "", ""): [0, "", []]}
         for (gres, cpus, mem), (count, feat, nl) in groups.items():
             m = re.match(r"gpu:(?:(\w[\w.]*?):)?(\d+)", gres)

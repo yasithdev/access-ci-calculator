@@ -11,7 +11,7 @@ import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { jobCheck } from "@/lib/cost"
 import { cn } from "@/lib/utils"
-import { nodeProbes, nodeTypes, notes, partitions, ratesCapturedAt, resources, type NodeType, type Partition } from "@/lib/data"
+import { nodeProbes, nodeTypes, partitions, resources, statedRates, type NodeType, type Partition } from "@/lib/data"
 import { compactTable, DetailList, fmt, Hint, Marquee, short, VariantBadge } from "./shared"
 
 /** The calculator's steps, as src/lib/cost.ts estimate() runs them for one partition: the two results first, then each term. */
@@ -337,7 +337,7 @@ export function BillingReference() {
             {resources.filter(r => r.doc_url).map(r => (
               <li key={r.cluster}>{r.site}: <a className="underline break-all" href={r.doc_url} target="_blank" rel="noreferrer">{r.doc_url}</a></li>
             ))}
-            {Object.keys(notes).map(c => <li key={c}>{sites.find(([, cl]) => cl === c)?.[0] ?? c}: maintainers' note (data/notes/{c}.md)</li>)}
+            {statedRates.map(r => <li key={r.source}>{r.access_resource}: maintainers' note ({r.source})</li>)}
             <li>
               ACCESS Credit Exchange Calculator: <a className="underline break-all" href="https://allocations.access-ci.org/exchange_calculator" target="_blank" rel="noreferrer">allocations.access-ci.org/exchange_calculator</a>
             </li>

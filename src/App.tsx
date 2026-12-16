@@ -1,12 +1,11 @@
 import { useEffect } from "react"
-import { CalculatorIcon, ExternalLinkIcon, ServerIcon } from "lucide-react"
+import { ExternalLinkIcon, ServerIcon } from "lucide-react"
 import { Link, Router, useLocation } from "wouter"
 import accessLogo from "@/assets/access-logo.svg"
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton,
   SidebarMenuItem, SidebarProvider, SidebarTrigger, useSidebar,
 } from "@/components/ui/sidebar"
-import { TooltipProvider } from "@/components/ui/tooltip"
 import { Calculator } from "./components/calculator"
 import { Marquee } from "./components/shared"
 import { BillingReference, ResourcePage, sites } from "./components/resource"
@@ -16,16 +15,16 @@ import { ratesCapturedAt, readDates, resources, setting } from "./lib/data"
 // Path routes under the Pages base: "/" is the calculator with the billing formula, "/<cluster>" a compute resource, grouped by institution.
 const pages = [
   {
-    path: "/", group: "", title: "Calculator", heading: "Calculator", subtitle: "ACCESS credits for a Slurm job",
-    pills: [] as string[], docUrl: "", icon: CalculatorIcon, body: () => <><Calculator /><BillingReference /></>,
+    path: "/", group: "", title: "Calculator", subtitle: "ACCESS credits for a Slurm job",
+    pills: [] as string[], docUrl: "", body: () => <><Calculator /><BillingReference /></>,
   },
   ...sites.map(([site, cluster]) => {
     const r = resources.find(r => r.cluster === cluster)
     return {
-      path: `/${cluster}`, group: r?.institution ?? "", title: site, heading: site, subtitle: r?.institution ?? "",
+      path: `/${cluster}`, group: r?.institution ?? "", title: site, subtitle: r?.institution ?? "",
       pills: [cluster, r?.arch, ...setting(cluster, "SLURM_VERSION").map(v => `Slurm ${v}`), `PriorityFlags ${setting(cluster, "PriorityFlags").join("") || "(sum)"}`,
         ...setting(cluster, "JobDefaults").filter(v => v !== "(null)").map(v => `JobDefaults ${v}`)].filter((x): x is string => !!x),
-      docUrl: r?.doc_url ?? "", icon: ServerIcon, body: () => <ResourcePage key={cluster} site={site} cluster={cluster} />,
+      docUrl: r?.doc_url ?? "", body: () => <ResourcePage key={cluster} site={site} cluster={cluster} />,
     }
   }),
 ]
@@ -51,7 +50,7 @@ function AppSidebar({ current }: { current: (typeof pages)[number] }) {
               {pages.filter(p => p.group === g).map(p => (
                 <SidebarMenuItem key={p.path}>
                   <SidebarMenuButton isActive={p === current} render={<Link href={p.path} onClick={() => setOpenMobile(false)} />}>
-                    <p.icon /> {p.title}
+                    <ServerIcon /> {p.title}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
@@ -77,7 +76,6 @@ function Shell() {
   useEffect(() => { if (location.hash.length > 1) navigate(`/${location.hash.slice(1)}`, { replace: true }) }, [navigate])
   const page = pages.find(p => p.path === path.replace(/(.)\/$/, "$1")) ?? pages[0] // "/delta/" is "/delta"
   return (
-    <TooltipProvider>
       <SidebarProvider>
         <AppSidebar current={page} />
         <SidebarInset className="min-w-0">
@@ -86,7 +84,7 @@ function Shell() {
               <SidebarTrigger className="-ml-1 md:hidden" />
               {/* On desktop the title centers on the sidebar logo and the pills on its first nav item. */}
               <div className="grid">
-                <h1 className="text-2xl leading-7 font-semibold tracking-tight">{page.heading}</h1>
+                <h1 className="text-2xl leading-7 font-semibold tracking-tight">{page.title}</h1>
                 <p className="text-muted-foreground">{page.subtitle}</p>
                 {(page.pills.length > 0 || page.docUrl) && <div className="flex flex-wrap gap-1.5 pt-1">
                   {page.pills.map(x => <Badge key={x} variant="outline">{x}</Badge>)}
@@ -98,6 +96,5 @@ function Shell() {
           </div>
         </SidebarInset>
       </SidebarProvider>
-    </TooltipProvider>
   )
 }

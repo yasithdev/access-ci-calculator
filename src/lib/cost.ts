@@ -13,7 +13,7 @@ export function bill(p: Partition, gpus: number, cores: number, memGiB: number, 
   return { billing, binding }
 }
 
-export interface JobRequest { gpus: number; cores: number; memGiB: number; hours?: number }
+export interface JobRequest { gpus: number; cores: number; memGiB: number; hours: number }
 
 export interface Estimate {
   partition: Partition
@@ -41,7 +41,7 @@ export function estimate(p: Partition, job: JobRequest): Estimate {
   if (p.exclusiveNode) cores = nodes * p.coresPerNode
   const max = p.maxPerJob
   const fits = gpuJob === (p.billedPer === "GPU") && nodes <= Math.min(p.nodeCount, max.nodes) && job.gpus <= max.gpus && cores <= Math.min(nodes * p.coresPerNode, max.cores)
-    && memGiB <= Math.min(nodes * p.memPerNodeGiB, max.memGiB) + 1e-9 && (job.hours ?? 0) <= p.maxHours
+    && memGiB <= Math.min(nodes * p.memPerNodeGiB, max.memGiB) + 1e-9 && job.hours <= p.maxHours
   const slurm = bill(p, gpus, cores, memGiB, nodes)
   const { billing } = slurm
   const stated = p.statedUnitsPerGpuHour

@@ -47,11 +47,7 @@ const settings = parseCsv(clustersCsv)
 export const jobs = parseCsv(jobsCsv)
 const annotations = parseCsv(annotationsCsv)
 const rates = parseCsv(ratesCsv)
-const statedRates = parseCsv(statedRatesCsv) // rates a resource's operators state where ACCESS publishes none
-/** Operator notes by cluster, from data/notes/<cluster>.md. */
-export const notes: Record<string, string> = Object.fromEntries(Object.entries(
-  import.meta.glob("../../data/notes/*.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>,
-).map(([path, text]) => [path.split("/").pop()!.replace(/\.md$/, ""), text]))
+export const statedRates = parseCsv(statedRatesCsv) // rates a resource's operators state where ACCESS publishes none, each citing its source
 const billing = parseCsv(billingCsv)
 
 export const setting = (cluster: string, key: string) =>
@@ -183,6 +179,5 @@ export const nodeTypes: NodeType[] = parseCsv(nodeTypesCsv).map(r => ({
   nodes: new Set(hosts(r.nodes)),
 }))
 
-export const readAt = (cluster: string) => setting(cluster, "read_at")[0] ?? ""
 export const readDates = [...new Set(settings.filter(r => r.key === "read_at").map(r => r.value.slice(0, 10)))].join(", ")
 export const ratesCapturedAt = [...new Set(rates.map(r => r.captured_at))].join(", ")

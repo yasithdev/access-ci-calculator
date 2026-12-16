@@ -25,11 +25,6 @@ mib_gib = lambda v: exact(mem_gib(v)) if v.isdigit() else ""
 setting = lambda cluster, key: next((r["value"] for r in settings if r["cluster"] == cluster and r["key"] == key), "")
 
 
-def cluster_job_defaults(cluster):
-    v = setting(cluster, "JobDefaults")
-    return dict(kv.split("=", 1) for kv in v.split(",") if "=" in kv)
-
-
 def weights(spec):
     """TRESBillingWeights -> gpu, cpu, mem per GiB, node; licenses as 'name=w;...'."""
     w = {"gpu": 0.0, "cpu": 0.0, "mem": 0.0, "node": 0.0, "licenses": ""}
@@ -108,9 +103,6 @@ for p in (p for p in parts if int(p["node_count"] or 0) and int(p["cores_per_nod
     mx = p["max_mem_per_node_mib"]
     node_gib = min(int(p["mem_per_node_mib"]), int(mx) if mx.isdigit() else 1 << 60) / 1024
     wg, wc, wm = p["w"]["gpu"], p["w"]["cpu"], p["w"]["mem"]
-    jd = cluster_job_defaults(p["cluster"])  # partition values override cluster JobDefaults
-    def_mem_gpu = p["def_mem_per_gpu_mib"] or jd.get("DefMemPerGPU", "")
-    def_cpu_gpu = p["def_cpu_per_gpu"] or jd.get("DefCpuPerGPU", "")
     gpus = int(p["gpus_per_node"] or 0)
     per_gpu = gpus > 0 and bool(wg or p["w"]["licenses"])
     defaults = " ".join(f"{k}={p[c]}" for k, c in [
@@ -118,7 +110,7 @@ for p in (p for p in parts if int(p["node_count"] or 0) and int(p["cores_per_nod
         ("DefMemPerNode", "def_mem_per_node_mib"), ("MaxMemPerCPU", "max_mem_per_cpu_mib"), ("MaxMemPerNode", "max_mem_per_node_mib"),
         ("OverSubscribe", "oversubscribe")] if p[c] and p[c] != "UNLIMITED")
     rows.append({
-        "cluster": p["cluster"], "partition": p["partition"], "billed_per": "GPU" if per_gpu else "core", "gpu_type": p["gpu_type"], "node_features": p["node_features"], "qos": p["qos"], "max_hours": max_hours(p), "node_count": p["node_count"], "nodes": p["nodes"],
+        "cluster": p["cluster"], "partition": p["partition"], "billed_per": "GPU" if per_gpu else "core", "gpu_type": p["gpu_type"], "node_features": p["node_features"], "max_hours": max_hours(p), "node_count": p["node_count"], "nodes": p["nodes"],
         "gpus_per_node": gpus, "cores_per_node": p["cores_per_node"], "usable_mem_gib_per_node": exact(node_gib),
         "tres_billing_weights": p["tres_billing_weights"],
         "combine": "max" if "MAX_TRES" in setting(p["cluster"], "PriorityFlags") else "sum",  # how weighted TRES combine into billing
@@ -129,9 +121,7 @@ for p in (p for p in parts if int(p["node_count"] or 0) and int(p["cores_per_nod
         "free_mem_gib_per_gpu": fmt(wg / wm, 2) if per_gpu and wm else "",
         "node_share_cores_per_gpu": fmt(int(p["cores_per_node"]) / gpus, 1) if per_gpu else "",
         "node_share_mem_gib_per_gpu": fmt(node_gib / gpus, 1) if per_gpu else "",
-        "defaults": defaults, "def_mem_per_gpu_gib": mib_gib(def_mem_gpu), "def_cpu_per_gpu": def_cpu_gpu,
-        "def_mem_per_cpu_gib": mib_gib(p["def_mem_per_cpu_mib"]), "def_mem_per_node_gib": mib_gib(p["def_mem_per_node_mib"]),
-        "max_mem_per_cpu_gib": mib_gib(p["max_mem_per_cpu_mib"]),
+        "defaults": defaults, "max_mem_per_cpu_gib": mib_gib(p["max_mem_per_cpu_mib"]),
         **job_limits(p),
     })
 

@@ -13,6 +13,6 @@ Job cost calculator for ACCESS clusters (GPU and CPU partitions), built from rea
 
 `src/lib/data.ts` joins `resources.csv`, `annotations.csv`, `rates.csv` and `stated_rates.csv` onto `billing.csv`; `jobs.csv` feeds the formula check; `src/lib/cost.ts` holds the billing formula. Pushes to `main` deploy to GitHub Pages via `.github/workflows/pages.yml`. `collect.sh` expects the SSH aliases `scigap-deltaai`, `scigap-delta`, `scigap-expanse`, `scigap-anvil` and `nexus-prod-login`, with host keys already accepted (`BatchMode=yes` fails on unknown keys).
 
-Coverage: `scigap-deltaai`, `scigap-delta`, `scigap-expanse` and `scigap-anvil` are read; Nexus is read as yasith via `nexus-prod-login`. Skipped: `scigap-gkeyll` and `scigap-backend` (virtual clusters). Not reachable: `scigap-stampede3` (TACC token required), `scigap-bridges2` (connection closed before authentication).
+Coverage: `scigap-deltaai`, `scigap-delta`, `scigap-expanse` and `scigap-anvil` are read; Nexus is read via `nexus-prod-login`. Skipped: `scigap-gkeyll` and `scigap-backend` (virtual clusters). Not reachable: `scigap-stampede3` (TACC token required), `scigap-bridges2` (connection closed before authentication).
 
 `proposals/` holds drafts for cluster operators, e.g. `proposals/nexus-billing.md`.

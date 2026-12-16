@@ -21,13 +21,10 @@ import { compactTable, DetailList, desktopOnly, fmt, short, VariantBadge } from 
 const gpuTypes = [...new Set(partitions.filter(p => p.billedPer === "GPU").map(p => p.hardware))].sort()
 const resources = [...new Set(partitions.map(p => p.site))].sort()
 
-/** One spec item per row: label on the left, its input and any preference pills on the right. */
-// Every row's label column, shared so controls start at one left edge.
-const labelColumns = "sm:grid-cols-[4.5rem_1fr] sm:gap-x-4"
-
+/** One spec item per row: its label on the left, its pills on the right. */
 function SpecRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className={cn("grid gap-1 sm:items-start sm:gap-y-0", labelColumns)}>
+    <div className="grid gap-1 sm:grid-cols-[4.5rem_1fr] sm:items-start sm:gap-x-4 sm:gap-y-0">
       <Label className="text-xs sm:pt-1.5">{label}</Label>
       <div className="grid gap-2">{children}</div>
     </div>
@@ -72,7 +69,7 @@ const stopLabel: Record<Dim, (x: number) => string> = {
 /** What the bars are priced for: the sliders' values. */
 function pricedFor(job: JobRequest, kind: "gpu" | "cpu") {
   return [kind === "gpu" && `${job.gpus} GPU${job.gpus === 1 ? "" : "s"}`, `${job.cores} core${job.cores === 1 ? "" : "s"}`,
-    `${short(job.memGiB, 2)} GiB`, stopLabel.hours(job.hours ?? 0)].filter(Boolean).join(" · ")
+    `${short(job.memGiB, 2)} GiB`, stopLabel.hours(job.hours)].filter(Boolean).join(" · ")
 }
 
 /** Per partition, the bin of the largest stop at which it still fits, the job's other needs held fixed; -1 when the other needs already rule it out. */
@@ -80,14 +77,11 @@ function capacityBins(candidates: Partition[], job: JobRequest, dim: Dim) {
   return new Map(candidates.map(p => [p, STOPS[dim].reduce((most, x, i) => (estimate(p, { ...job, [dim]: x }).fits ? i : most), -1)]))
 }
 
-/**
- * A minimum slider under the distribution of how much each partition allows; the minimum is the job's need.
- * Every slider starts at 1.
- */
 const THUMB_PX = 12 // ui/slider thumb (size-3), kept inside the track ("edge" alignment)
 
+/** A minimum slider, the job's need, under the distribution of how much each partition allows. */
 function MinSlider({ label, dim, min, onChange, bins, kept, scale, colorBy }: {
-  label: string; dim: Dim; min: string; onChange: (min: string) => void
+  label: string; dim: Dim; min: number; onChange: (min: number) => void
   bins: Map<Partition, number>; kept: number; colorBy: ColorBy
   scale: number // bar height's full count, fixed while sliding so heights compare across moves
 }) {
@@ -96,9 +90,8 @@ function MinSlider({ label, dim, min, onChange, bins, kept, scale, colorBy }: {
   // The selection as "<min>+ <unit>".
   const unit = { gpus: " GPUs", cores: " cores", memGiB: " GiB", hours: "" }[dim]
   const value = (x: number) => (dim === "hours" ? stopLabel.hours(x) : short(x, 2))
-  const selected = `${value(min === "" ? stops[0] : +min)}+${unit}`
-  // Bins from the first stop at or above the minimum hold the partitions kept.
-  const lo = min === "" ? 0 : (i => (i < 0 ? last : i))(stops.findIndex(x => x >= +min))
+  const selected = `${value(min)}+${unit}`
+  const lo = stops.indexOf(min) // bins from here on hold the partitions kept
   const [keys, colors] = colorBy === "hardware" ? [gpuTypes, gpuTypeColors] : [resources, resourceColors]
   // Cumulative: per stop, how many partitions of each color key fit a job needing that much (their largest fitting stop is at or above it).
   const stacks = stops.map((_, i) => keys.map(k => [...bins].filter(([p, b]) => b >= i && p[colorBy] === k).length))
@@ -107,31 +100,29 @@ function MinSlider({ label, dim, min, onChange, bins, kept, scale, colorBy }: {
   const total = counts[0]
   const inset = `calc(${50 / stops.length}% - ${THUMB_PX / 2}px)`
   return (
-    <div className="grid content-start gap-1.5">
+    <div className="grid min-w-0 content-start gap-1.5">
       <Label className="text-xs">{label}</Label>
       {/* Bars share the width equally; the slider is inset half a bar column (less the thumb's half) so each step sits under its bar. */}
-      <div className="grid min-w-0 gap-1.5">
-        <div className="flex h-10 items-end gap-px border-t border-dashed border-border" aria-hidden>
-          {counts.map((c, i) => (
-            <div key={i} className="flex h-full flex-1 items-end justify-center"
-              title={`${c} partition${c === 1 ? "" : "s"} fit ${stopLabel[dim](stops[i])}${i === last ? " or more" : ""}${keys.map((k, j) => stacks[i][j] ? `\n${k}: ${stacks[i][j]}` : "").join("")}`}>
-              <div className={cn("flex w-2 flex-col-reverse gap-px overflow-hidden rounded-t-full", i < lo && "opacity-25")} style={{ height: c ? `${Math.max(8, (c / peak) * 100)}%` : 0 }}>
-                {keys.map((k, j) => stacks[i][j] > 0 && <div key={k} style={{ flex: `${stacks[i][j]} 0 0`, background: colors[k] }} />)}
-              </div>
+      <div className="flex h-10 items-end gap-px border-t border-dashed border-border" aria-hidden>
+        {counts.map((c, i) => (
+          <div key={i} className="flex h-full flex-1 items-end justify-center"
+            title={`${c} partition${c === 1 ? "" : "s"} fit ${stopLabel[dim](stops[i])}${i === last ? " or more" : ""}${keys.map((k, j) => stacks[i][j] ? `\n${k}: ${stacks[i][j]}` : "").join("")}`}>
+            <div className={cn("flex w-2 flex-col-reverse gap-px overflow-hidden rounded-t-full", i < lo && "opacity-25")} style={{ height: c ? `${Math.max(8, (c / peak) * 100)}%` : 0 }}>
+              {keys.map((k, j) => stacks[i][j] > 0 && <div key={k} style={{ flex: `${stacks[i][j]} 0 0`, background: colors[k] }} />)}
             </div>
-          ))}
-        </div>
-        <Slider aria-label={label} style={{ marginInline: inset, width: `calc(100% - 2 * ${inset})` }} min={0} max={last} step={1} value={[lo]}
-          // A minimum keeps everything from the thumb rightwards, so fill that side of the track.
-          className="**:data-[slot=slider-track]:bg-primary **:data-[slot=slider-range]:bg-muted"
-          onValueChange={v => { const a = Array.isArray(v) ? v[0] : v; onChange(String(stops[a])) }} />
-        <div className="-mt-1 grid grid-cols-[1fr_auto_1fr] items-baseline gap-2 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
-          <span aria-hidden>{stopLabel[dim](stops[0])}</span>
-          <span title={`${kept} of ${total} partitions fit${total > kept ? `, ${total - kept} filtered out` : ""}`}>
-            <span className="text-foreground">{selected}</span> ({kept} of {total})
-          </span>
-          <span className="text-right" aria-hidden>{stopLabel[dim](stops[last])}+</span>
-        </div>
+          </div>
+        ))}
+      </div>
+      <Slider aria-label={label} style={{ marginInline: inset, width: `calc(100% - 2 * ${inset})` }} min={0} max={last} step={1} value={[lo]}
+        // A minimum keeps everything from the thumb rightwards, so fill that side of the track.
+        className="**:data-[slot=slider-track]:bg-primary **:data-[slot=slider-range]:bg-muted"
+        onValueChange={v => onChange(stops[Array.isArray(v) ? v[0] : v])} />
+      <div className="-mt-1 grid grid-cols-[1fr_auto_1fr] items-baseline gap-2 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+        <span aria-hidden>{stopLabel[dim](stops[0])}</span>
+        <span title={`${kept} of ${total} partitions fit${total > kept ? `, ${total - kept} filtered out` : ""}`}>
+          <span className="text-foreground">{selected}</span> ({kept} of {total})
+        </span>
+        <span className="text-right" aria-hidden>{stopLabel[dim](stops[last])}+</span>
       </div>
     </div>
   )
@@ -219,19 +210,6 @@ function CostCard({ rows, hours, priced }: { rows: Estimate[]; hours: number; pr
 /** One fitting partition's row of the results table, laid out label over value for the side drawer. */
 function EstimateDetails({ e, hours }: { e: Estimate; hours: number }) {
   const p = e.partition
-  const items: [string, React.ReactNode][] = [
-    ["Hardware", p.hardware],
-    ["Nodes", `${e.nodes}${p.exclusiveNode ? " (whole node)" : ""}`],
-    ...(e.gpus > 0 ? [["GPUs", e.gpus] as [string, React.ReactNode]] : []),
-    ["Cores", short(e.cores, 0)],
-    ["Memory", `${short(e.memGiB, 1)} GiB`],
-    ["Billed by", <Badge variant="outline" className={cn("border-transparent", bindingTint[e.binding])}>{e.binding}</Badge>],
-    ...(e.gpuEquivalents != null && e.gpuEquivalents > e.gpus + 1e-9 ? [["GPU-equivalents", short(e.gpuEquivalents, 2)] as [string, React.ReactNode]] : []),
-    [`${p.unit} / hr`, short(e.unitsPerHour, 3)],
-    ...(p.usageFactor !== 1 ? [["Usage factor", `×${p.usageFactor}`] as [string, React.ReactNode]] : []),
-    ["Credits / hr", e.creditsPerHour == null ? "no ACCESS rate" : fmt(e.creditsPerHour)],
-    [`Total for ${short(hours, 2)} h`, `${totalCost(e, hours)}${e.creditsPerHour != null ? " credits" : ""}`],
-  ]
   return (
     <>
       <SheetHeader>
@@ -239,7 +217,19 @@ function EstimateDetails({ e, hours }: { e: Estimate; hours: number }) {
         <SheetTitle className="flex items-center gap-2">{p.label} <VariantBadge variant={p.variant} /></SheetTitle>
         {p.nuance && <p className="text-sm text-muted-foreground">{p.nuance}</p>}
       </SheetHeader>
-      <DetailList items={items} />
+      <DetailList items={[
+        ["Hardware", p.hardware],
+        ["Nodes", `${e.nodes}${p.exclusiveNode ? " (whole node)" : ""}`],
+        ["GPUs", e.gpus > 0 && e.gpus],
+        ["Cores", short(e.cores, 0)],
+        ["Memory", `${short(e.memGiB, 1)} GiB`],
+        ["Billed by", <BindingBadge e={e} />],
+        ["GPU-equivalents", moreThanGpus(e) && short(e.gpuEquivalents, 2)],
+        [`${p.unit} / hr`, short(e.unitsPerHour, 3)],
+        ["Usage factor", p.usageFactor !== 1 && `×${p.usageFactor}`],
+        ["Credits / hr", e.creditsPerHour == null ? "no ACCESS rate" : fmt(e.creditsPerHour)],
+        [`Total for ${short(hours, 2)} h`, `${totalCost(e, hours)}${e.creditsPerHour != null ? " credits" : ""}`],
+      ]} />
     </>
   )
 }
@@ -307,22 +297,17 @@ const colorByLabels: Record<ColorBy, string> = { hardware: "GPU type", site: "Si
 
 export function Calculator() {
   const [kind, setKind] = useState<"gpu" | "cpu">("gpu")
-  // Each resource is the minimum the job needs, as a field string; see MinSlider.
-  const [need, setNeed] = useState<Record<Dim, string>>({ gpus: "1", cores: "1", memGiB: "1", hours: "1" })
-  const setDim = (d: Dim) => (min: string) => setNeed(r => ({ ...r, [d]: min }))
-  const { gpus, cores, memGiB: mem, hours } = need
+  // Each resource is the minimum the job needs: one of its slider's stops.
+  const [need, setNeed] = useState<Record<Dim, number>>({ gpus: 1, cores: 1, memGiB: 1, hours: 1 })
+  const setDim = (d: Dim) => (min: number) => setNeed(r => ({ ...r, [d]: min }))
   const [gpuTypeFilter, setGpuTypeFilter] = useState<string[]>([])
   const [resourceFilter, setResourceFilter] = useState<string[]>([])
   const [showRestricted, setShowRestricted] = useState(false)
   const [gpuColorBy, setGpuColorBy] = useState<ColorBy>("hardware")
   const colorBy: ColorBy = kind === "gpu" ? gpuColorBy : "site"
 
-  const h = Math.max(0, +hours || 0)
   const { job, rows, bins, available, scale } = useMemo(() => {
-    const job: JobRequest = {
-      gpus: kind === "cpu" ? 0 : Math.max(1, Math.round(+gpus || 1)), cores: Math.max(1, +cores || 1),
-      memGiB: Math.max(1, +mem || 1), hours: h,
-    }
+    const job: JobRequest = { ...need, gpus: kind === "cpu" ? 0 : need.gpus }
     const typeOk = (p: Partition) => !job.gpus || !gpuTypeFilter.length || gpuTypeFilter.includes(p.hardware)
     const siteOk = (p: Partition) => !resourceFilter.length || resourceFilter.includes(p.site)
     const visible = partitions.filter(p => showRestricted || p.variant !== "restricted")
@@ -338,7 +323,7 @@ export function Calculator() {
     const dims: Dim[] = kind === "gpu" ? ["gpus", "cores", "memGiB", "hours"] : ["cores", "memGiB", "hours"]
     const bins = Object.fromEntries(dims.map(d => [d, capacityBins(candidates, job, d)])) as Partial<Record<Dim, Map<Partition, number>>>
     return { job, rows: fitting.filter(e => typeOk(e.partition) && siteOk(e.partition)).sort(byCost), bins, available, scale }
-  }, [kind, h, need, gpuTypeFilter, resourceFilter, showRestricted])
+  }, [kind, need, gpuTypeFilter, resourceFilter, showRestricted])
   const priced = pricedFor(job, kind)
 
   return (
@@ -382,15 +367,15 @@ export function Calculator() {
             </SpecRow>
           )}
           <div className="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-x-8 gap-y-3">
-          {kind === "gpu" && <MinSlider label="GPUs" dim="gpus" min={need.gpus} onChange={setDim("gpus")} bins={bins.gpus!} kept={rows.length} scale={scale} colorBy={colorBy} />}
-          <MinSlider label="Cores" dim="cores" min={need.cores} onChange={setDim("cores")} bins={bins.cores!} kept={rows.length} scale={scale} colorBy={colorBy} />
-          <MinSlider label="Memory (GiB)" dim="memGiB" min={need.memGiB} onChange={setDim("memGiB")} bins={bins.memGiB!} kept={rows.length} scale={scale} colorBy={colorBy} />
-          <MinSlider label="Hours" dim="hours" min={need.hours} onChange={setDim("hours")} bins={bins.hours!} kept={rows.length} scale={scale} colorBy={colorBy} />
+            {kind === "gpu" && <MinSlider label="GPUs" dim="gpus" min={need.gpus} onChange={setDim("gpus")} bins={bins.gpus!} kept={rows.length} scale={scale} colorBy={colorBy} />}
+            <MinSlider label="Cores" dim="cores" min={need.cores} onChange={setDim("cores")} bins={bins.cores!} kept={rows.length} scale={scale} colorBy={colorBy} />
+            <MinSlider label="Memory (GiB)" dim="memGiB" min={need.memGiB} onChange={setDim("memGiB")} bins={bins.memGiB!} kept={rows.length} scale={scale} colorBy={colorBy} />
+            <MinSlider label="Hours" dim="hours" min={need.hours} onChange={setDim("hours")} bins={bins.hours!} kept={rows.length} scale={scale} colorBy={colorBy} />
           </div>
         </CardContent>
       </Card>
 
-      <CostCard rows={rows} hours={h} priced={priced} />
+      <CostCard rows={rows} hours={job.hours} priced={priced} />
     </div>
   )
 }
@@ -419,11 +404,15 @@ const bindingTint: Record<Binding, string> = {
   memory: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200", node: "bg-violet-100 text-violet-900 dark:bg-violet-950 dark:text-violet-200",
 }
 
+const BindingBadge = ({ e }: { e: Estimate }) => <Badge variant="outline" className={cn("border-transparent", bindingTint[e.binding])}>{e.binding}</Badge>
+/** Billed for more GPUs than allocated: cores, memory or node outweigh them. */
+const moreThanGpus = (e: Estimate) => e.gpuEquivalents != null && e.gpuEquivalents > e.gpus + 1e-9
+
 function BindingCell({ e }: { e: Estimate }) {
   return (
     <>
-      <Badge variant="outline" className={cn("border-transparent", bindingTint[e.binding])}>{e.binding}</Badge>
-      {e.gpuEquivalents != null && e.gpuEquivalents > e.gpus + 1e-9 && <div className="text-xs text-muted-foreground">{short(e.gpuEquivalents, 2)} GPU-equiv.</div>}
+      <BindingBadge e={e} />
+      {moreThanGpus(e) && <div className="text-xs text-muted-foreground">{short(e.gpuEquivalents, 2)} GPU-equiv.</div>}
     </>
   )
 }
